@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Vagas - Emprega+Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #F3F6F8;
+            --bg-card: #FFFFFF;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary-blue: #0a66c2;
+            --primary-dark: #004182;
+            --accent-blue: #0A66C2;
+            --border-color: #f1f5f9;
+            --success: #057642;
+            --accent-gradient: linear-gradient(135deg, #0a66c2 0%, #00f2fe 100%);
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+            background-size: 25px 25px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* NAVBAR - GLASSMORPHISM */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 8%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar .links { display: flex; gap: 12px; align-items: center; }
+
+        .navbar .links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .links a:hover { 
+            color: var(--primary-blue);
+            background: rgba(10, 102, 194, 0.05);
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .container {
+            max-width: 1124px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .sidebar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .jobs-list { display: flex; flex-direction: column; gap: 15px; }
+
+        .job-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 22px;
+            display: flex;
+            gap: 20px;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .job-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 20px 25px -5px rgba(10, 102, 194, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .company-logo {
+            width: 65px;
+            height: 65px;
+            background: #f0f2f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.6rem;
+            color: var(--primary-blue);
+            border: 1px solid #dae1e7;
+            flex-shrink: 0;
+            text-align: center;
+            line-height: 1.1;
+            padding: 5px;
+        }
+
+        .job-info { flex-grow: 1; }
+        .job-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0 0 5px 0;
+        }
+
+        .company-name { font-size: 0.9rem; font-weight: 600; margin: 0 0 10px 0; color: var(--text-main); }
+
+        .job-details {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .tag-match {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 12px;
+            background: #e6f4ea;
+            width: fit-content;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        @media (max-width: 850px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="principal.html" class="logo">🚀 Emprega+Tech</a>
+    <div class="links">
+        <a href="principal.html">Início</a>
+        <a href="pag1.html" style="color: var(--primary-blue); background: rgba(10, 102, 194, 0.05);">Vagas</a>
+        <a href="detalhes_cursos.html">Cursos</a>
+        <a href="perfil.html" style="background: var(--primary-blue); color: white;">👤 Meu Perfil</a>
+    </div>
+</nav>
+
+<main class="container">
+    <aside class="sidebar">
+        <h3 style="font-size: 1rem; margin-top: 0; font-weight: 800; color: var(--primary-blue);">Filtros</h3>
+        <div style="display:flex; flex-direction:column; gap:12px; font-size: 0.85rem;">
+            <label><input type="checkbox" checked> Trainee / Júnior</label>
+            <label><input type="checkbox"> Home Office</label>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 10px 0;">
+            <p style="font-weight: 800; color: var(--primary-blue); font-size: 0.7rem; text-transform: uppercase;">Eixos</p>
+            <label><input type="checkbox" checked> Gestão e Negócios</label>
+            <label><input type="checkbox" checked> Informação</label>
+            <label><input type="checkbox" checked> Turismo e Lazer</label>
+        </div>
+    </aside>
+
+    <section class="jobs-list">
+        
+        <div class="job-card">
+            <div class="company-logo">ADM<br>PÚBLICA</div>
+            <div class="job-info">
+                <h3 class="job-title">Trainee em Gestão de Processos Públicos</h3>
+                <p class="company-name">Consórcio Governamental MA</p>
+                <div class="job-details">
+                    <span>📍 São Luís - Centro</span>
+                    <span>🕒 Trainee</span>
+                    <span>💰 R$ 1.900,00</span>
+                </div>
+                <div class="tag-match">🎯 Ideal para: Técnico em Serviços Públicos</div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="company-logo">FINANÇAS</div>
+            <div class="job-info">
+                <h3 class="job-title">Assistente Financeiro Júnior</h3>
+                <p class="company-name">Fintech Portos e Logística</p>
+                <div class="job-details">
+                    <span>📍 Distrito Industrial</span>
+                    <span>🕒 CLT Júnior</span>
+                    <span>💰 R$ 2.300,00</span>
+                </div>
+                <div class="tag-match">🎯 Ideal para: Técnico em Finanças ou Contabilidade</div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="company-logo">SEC</div>
+            <div class="job-info">
+                <h3 class="job-title">Trainee de Secretariado Executivo</h3>
+                <p class="company-name">Escritório de Advocacia Associados</p>
+                <div class="job-details">
+                    <span>📍 Renascença II</span>
+                    <span>🕒 Trainee</span>
+                    <span>💰 R$ 1.650,00</span>
+                </div>
+                <div class="tag-match">🎯 Ideal para: Técnico em Secretariado</div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="company-logo">SUPORTE<br>HW</div>
+            <div class="job-info">
+                <h3 class="job-title">Técnico Júnior de Campo (Hardware)</h3>
+                <p class="company-name">InfraTech Soluções</p>
+                <div class="job-details">
+                    <span>📍 São Luís - Híbrido</span>
+                    <span>🕒 Home Office</span>
+                    <span>💰 R$ 2.000,00</span>
+                </div>
+                <div class="tag-match">🎯 Ideal para: Técnico em Manutenção e Suporte</div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="company-logo">TI<br>WEB</div>
+            <div class="job-info">
+                <h3 class="job-title">Desenvolvedor Front-End Júnior</h3>
+                <p class="company-name">Startup Maranhão Tech</p>
+                <div class="job-details">
+                    <span>📍 Remoto</span>
+                    <span>🕒 CLT Júnior</span>
+                    <span>💰 R$ 2.800,00</span>
+                </div>
+                <div class="tag-match">🎯 Ideal para: Técnico em Informática para Internet</div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="company-logo">TUR<br>AGENCY</div>
+            <div class="job-info">
+                <h3 class="job-title">Trainee de Agenciamento e Viagens</h3>
+                <p class="company-name">Voe MA Turismo</p>
+                <div class="job-details">
+                    <span>📍 Aeroporto Marechal Cunha Machado</span>
+                    <span>🕒 Trainee</span>
+                    <span>💰 R$ 1.750,00 + Comissões</span>
+                </div>
+                <div class="tag-match">🎯 Ideal para: Técnico em Agenciamento de Viagem</div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="company-logo">LAZER</div>
+            <div class="job-info">
+                <h3 class="job-title">Recreador Júnior (Eventos e Hotelaria)</h3>
+                <p class="company-name">Resort Costa do Sol</p>
+                <div class="job-details">
+                    <span>📍 Raposa - MA</span>
+                    <span>🕒 CLT Júnior</span>
+                    <span>💰 R$ 1.800,00</span>
+                </div>
+                <div class="tag-match">🎯 Ideal para: Técnico em Lazer ou Hospedagem</div>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="company-logo">COOP</div>
+            <div class="job-info">
+                <h3 class="job-title">Assistente Júnior de Cooperativismo</h3>
+                <p class="company-name">Cooperativa Agroindustrial Maranhense</p>
+                <div class="job-details">
+                    <span>📍 Balsas (Base SLZ)</span>
+                    <span>🕒 CLT Júnior</span>
+                    <span>💰 R$ 2.150,00</span>
+                </div>
+                <div class="tag-match">🎯 Ideal para: Técnico em Cooperativismo</div>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<footer style="text-align: center; padding: 3rem; color: var(--text-muted); font-size: 0.8rem;">
+    <strong>Emprega+Tech 2026</strong> | Transformando Notas em Oportunidades.
+</footer>
+
+</body>
+</html>

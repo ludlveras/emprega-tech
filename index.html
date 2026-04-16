@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emprega+Tech Jovem</title>
+
+<style>
+/* 🌄 FUNDO COM IMAGEM */
+body{
+  margin:0;
+  font-family: 'Inter', Arial, sans-serif;
+  background: url("in.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Camada escura por cima do fundo */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.55);
+  z-index:-1;
+}
+
+/* NAVBAR MODERNA (Padrão do Perfil) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(255, 255, 255, 0.1); /* Mais transparente para o index */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.navbar .logo {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar .links {
+    display: flex;
+    gap: 10px;
+}
+
+.navbar .links a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.navbar .links a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* CONTAINER */
+.container{
+  display:flex;
+  max-width:1100px;
+  margin:auto;
+  padding:60px 20px;
+  gap:40px;
+  align-items:flex-start;
+}
+
+/* ESQUERDA */
+.left{
+  flex:1;
+  color:white;
+}
+
+.left h1{
+  font-size:42px;
+  color:#ffffff;
+  margin-top: 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.left p{
+  font-size:18px;
+  color:#eaeaea;
+  line-height:1.6;
+}
+
+/* BENEFÍCIOS */
+.beneficios{
+  margin-top:30px;
+  background: rgba(255, 255, 255, 0.95);
+  padding:25px;
+  border-radius:16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  color:#333;
+}
+
+.beneficios h3{
+  color:#0a66c2;
+  margin-top:0;
+  font-size: 1.3rem;
+}
+
+.beneficios ul {
+    padding-left: 20px;
+}
+
+.beneficios li {
+    margin-bottom: 8px;
+}
+
+/* DIREITA */
+.right{
+  flex:1;
+  display:flex;
+  justify-content:center;
+}
+
+.card{
+  width:100%;
+  max-width:360px;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #1e293b;
+    font-size: 1.5rem;
+}
+
+/* INPUTS */
+input{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:1px solid #e2e8f0;
+  border-radius:10px;
+  box-sizing:border-box;
+  background: #f8fafc;
+  transition: 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #0a66c2;
+    box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.1);
+}
+
+/* BOTÕES */
+button{
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.login{
+  background:#0a66c2;
+  color:white;
+}
+
+.login:hover {
+    background: #004182;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(10, 102, 194, 0.3);
+}
+
+/* RESPONSIVO */
+@media(max-width:900px){
+  .container{
+    flex-direction:column;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .left h1 { font-size: 32px; }
+  .navbar { justify-content: center; }
+  .navbar .links { display: none; } /* Opcional: esconde links no mobile do login */
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">🚀 Emprega+Tech</a>
+</nav>
+
+<div class="container">
+
+  <div class="left">
+    <h1>Descubra sua primeira oportunidade profissional</h1>
+    <p>
+      O <b>Emprega+Tech</b> conecta jovens a oportunidades reais de trabalho através do desempenho escolar.
+    </p>
+
+    <div class="beneficios">
+      <h3>💡 Por que entrar na plataforma?</h3>
+      <ul>
+        <li>Conexão automática com empresas do seu curso</li>
+        <li>Oportunidades exclusivas para alunos <b>Educa Mais</b> e <b>EJATEC</b></li>
+        <li>Análise de Match baseada nas suas melhores notas</li>
+        <li>Acesso direto a recrutadores parceiros</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <h3>Portal do Aluno</h3>
+      <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 20px;">Entre com suas credenciais escolares.</p>
+
+      <input type="email" placeholder="Seu e-mail acadêmico">
+      <input type="password" placeholder="Sua senha">
+
+      <button class="login" onclick="entrar()">Entrar no Painel</button>
+
+      <small style="color:#94a3b8; font-size:12px; display:block; margin-top:15px; text-align: center;">
+        Ao continuar, você aceita nossos Termos de Uso.
+      </small>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function entrar(){
+  // Simulação de login
+  window.location.href = "principal.html";
+}
+</script>
+
+</body>
+</html>

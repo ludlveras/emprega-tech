@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - Emprega+Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0a66c2;
+            --primary-light: #378fe9;
+            --primary-dark: #004182;
+            --secondary: #00f2fe;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --card-border: #f1f5f9;
+            --accent-gradient: linear-gradient(135deg, #0a66c2 0%, #00f2fe 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 8%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar .links { display: flex; gap: 12px; }
+
+        .navbar .links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .links a:hover { 
+            color: var(--primary);
+            background: rgba(10, 102, 194, 0.05);
+        }
+
+        /* HERO */
+        .hero {
+            background: var(--white);
+            padding: 120px 5% 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 { 
+            font-size: clamp(2.5rem, 5vw, 3.8rem); 
+            font-weight: 850; 
+            color: var(--text-main); 
+            margin: 0 0 24px;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+        }
+
+        .hero p { 
+            font-size: 1.2rem;
+            color: var(--text-muted); 
+            max-width: 650px; 
+            margin: 0 auto;
+        }
+
+        /* SEÇÕES */
+        .section { max-width: 1200px; margin: auto; padding: 60px 24px; }
+        
+        h2 { 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            margin-bottom: 40px; 
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--card-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px -12px rgba(10, 102, 194, 0.15);
+        }
+
+        /* GRID */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 30px; 
+        }
+
+        .btn-action {
+            display: inline-flex;
+            padding: 14px 28px;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .btn-action:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* BOTÃO OUTLINE (Veja outros cursos) */
+        .btn-outline {
+            display: inline-flex;
+            margin-top: 40px;
+            padding: 14px 40px;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .center-button {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .course-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: rgba(10, 102, 194, 0.08);
+            padding: 6px 14px;
+            border-radius: 50px;
+            width: fit-content;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        /* EQUIPE */
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .member-card {
+            background: var(--white);
+            padding: 35px 25px;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid var(--card-border);
+            transition: 0.3s;
+        }
+
+        .member-card:hover { 
+            background: var(--accent-gradient);
+            border-color: transparent;
+        }
+
+        .member-card:hover * { color: white !important; }
+
+        .member-icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+        .member-name { font-weight: 800; font-size: 1.1rem; display: block; margin-bottom: 4px; color: var(--text-main); }
+        .member-role { color: var(--text-muted); font-size: 0.82rem; font-weight: 500; }
+
+        footer { 
+            text-align: center; 
+            padding: 60px 20px; 
+            background: var(--white); 
+            border-top: 1px solid var(--card-border); 
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="principal.html" class="logo">🚀 Emprega+Tech</a>
+    <div class="links">
+        <a href="principal.html" style="color: var(--primary-blue); background: rgba(10, 102, 194, 0.05);">Início</a>
+        <a href="pag1.html">Vagas</a>
+        <a href="detalhes_cursos.html">Cursos</a>
+        <a href="perfil.html" style="background: var(--primary); color: white;">👤 Meu Perfil</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Conectando Talentos<br>ao Futuro do Trabalho</h1>
+    <p>A ponte inteligente entre a excelência acadêmica do <b>Educa Mais / EJATEC</b> e as melhores oportunidades do mercado maranhense.</p>
+</header>
+
+<main>
+    <section class="section" id="vagas-resumo">
+        <h2>Oportunidades Próximas</h2>
+        <div class="card" style="border-left: 8px solid var(--primary); background: linear-gradient(to right, #ffffff, #f8faff);">
+            <p style="font-size: 1.1rem; font-weight: 500;">Analisamos seu desempenho nas disciplinas técnicas!</p>
+            <p style="color: var(--text-muted); margin-top: -10px;">Existem 12 novas vagas que buscam alunos com suas competências atuais.</p>
+            <a href="pag1.html" class="btn-action" style="width: fit-content;">Explorar Meu Painel →</a>
+        </div>
+    </section>
+
+    <section class="section" id="cursos">
+        <h2>Trilhas de Formação</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="course-badge">Educa Mais</span>
+                <h3 style="margin: 0 0 12px; font-size: 1.4rem;">Informática para Internet</h3>
+                <p style="font-size: 0.95rem; color: var(--text-muted); flex-grow: 1;">Domine o desenvolvimento Full Stack, criação de APIs e arquitetura de sistemas modernos.</p>
+                <a href="detalhes_cursos.html" class="btn-action" style="background: #f1f5f9; color: var(--primary); box-shadow: none;">Saiba Mais</a>
+            </div>
+            <div class="card">
+                <span class="course-badge">Educa Mais</span>
+                <h3 style="margin: 0 0 12px; font-size: 1.4rem;">Administração</h3>
+                <p style="font-size: 0.95rem; color: var(--text-muted); flex-grow: 1;">Gestão estratégica, logística avançada e liderança de processos em ambientes corporativos.</p>
+                <a href="detalhes_cursos.html" class="btn-action" style="background: #f1f5f9; color: var(--primary); box-shadow: none;">Saiba Mais</a>
+            </div>
+            <div class="card">
+                <span class="course-badge">EJATEC</span>
+                <h3 style="margin: 0 0 12px; font-size: 1.4rem;">Enfermagem</h3>
+                <p style="font-size: 0.95rem; color: var(--text-muted); flex-grow: 1;">Capacitação técnica para cuidados assistenciais, saúde pública e suporte humanizado.</p>
+                <a href="detalhes_cursos.html" class="btn-action" style="background: #f1f5f9; color: var(--primary); box-shadow: none;">Saiba Mais</a>
+            </div>
+        </div>
+        
+        <div class="center-button">
+            <a href="detalhes_cursos.html" class="btn-outline">Veja outros cursos</a>
+        </div>
+    </section>
+
+    <section class="section" id="equipe" style="background: rgba(10, 102, 194, 0.02); border-radius: 60px; margin-top: 40px;">
+        <h2>👥 Quem Faz Acontecer</h2>
+        
+        <div class="card" style="margin-bottom: 50px; background: rgba(255,255,255,0.6); backdrop-filter: blur(5px);">
+            <h3 style="font-weight: 800;">Projeto Emprega+Tech</h3>
+            <p style="max-width: 800px; margin: 0;">Transformar o esforço acadêmico em realidade profissional. Através de um <b>algoritmo de ranking meritocrático</b>, garantimos que os alunos mais dedicados tenham prioridade na conexão com o mercado de trabalho local.</p>
+        </div>
+
+        <div class="member-grid">
+            <div class="member-card">
+                <span class="member-icon">👨‍💻</span>
+                <strong class="member-name">CHRISTIANO CARVALHO</strong>
+                <span class="member-role">Aluno do Centro Educa + Cidade Operária II</span>
+            </div>
+            <div class="member-card">
+                <span class="member-icon">🎨</span>
+                <strong class="member-name">GUILHERME MOREIRA</strong>
+                <span class="member-role">Aluno do Centro Educa + Cidade Operária II</span>
+            </div>
+            <div class="member-card">
+                <span class="member-icon">📈</span>
+                <strong class="member-name">LUCAS RHYAN</strong>
+                <span class="member-role">Aluno do Centro Educa + Cidade Operária II</span>
+            </div>
+            <div class="member-card">
+                <span class="member-icon">📝</span>
+                <strong class="member-name">CAIO ROBERTO</strong>
+                <span class="member-role">Aluno do Centro Educa + Cidade Operária II</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer style="text-align: center; padding: 3rem; color: var(--text-muted); font-size: 0.8rem;">
+    <strong>Emprega+Tech 2026</strong> | Transformando Notas em Oportunidades.
+</footer>
+
+</body>
+</html>

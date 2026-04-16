@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Completo - Emprega+Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a66c2;
+            --primary-dark: #004182;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --accent-gradient: linear-gradient(135deg, #0a66c2 0%, #00f2fe 100%);
+            --tag-bg: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 8%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar .links { display: flex; gap: 12px; align-items: center; }
+
+        .navbar .links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .links a:hover { 
+            color: var(--primary);
+            background: rgba(10, 102, 194, 0.05);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .eixo-section { margin-bottom: 60px; }
+
+        .eixo-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .eixo-title::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: var(--border-color);
+        }
+
+        .grid-cursos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card-curso {
+            background: var(--white);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-curso:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-curso h2 {
+            font-size: 1.25rem;
+            margin: 0 0 12px;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .perfil-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .label {
+            font-weight: 700;
+            font-size: 0.7rem;
+            color: var(--text-main);
+            display: block;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .tag {
+            background: var(--tag-bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .grid-cursos { grid-template-columns: 1fr; }
+            .navbar { padding: 0.75rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="principal.html" class="logo">🚀 Emprega+Tech</a>
+        <div class="links">
+            <a href="principal.html">Início</a>
+            <a href="pag1.html">Vagas</a>
+            <a href="catalogo.html" style="color: var(--primary); background: rgba(10, 102, 194, 0.05);">Cursos</a>
+            <a href="perfil.html" style="background: var(--primary); color: white;">👤 Meu Perfil</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <section class="eixo-section">
+            <div class="eixo-title">Eixo: Gestão e Negócios</div>
+            <div class="grid-cursos">
+                
+                <div class="card-curso">
+                    <h2>Técnico em Administração</h2>
+                    <p class="perfil-text">Executa operações de planejamento, pesquisas e assessoria em gestão de pessoal, financeira e mercadológica.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Auxiliar Administrativo</span><span class="tag">Assistente de Vendas</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Contabilidade</h2>
+                    <p class="perfil-text">Classifica documentos contábeis, calcula tributos e elabora relatórios de taxas e demonstrações financeiras.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Auxiliar de Faturamento</span><span class="tag">Tesouraria</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Serviços Públicos</h2>
+                    <p class="perfil-text">Atua no suporte administrativo de órgãos públicos, auxiliando no atendimento ao cidadão e na gestão de processos internos.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Processos Públicos</span><span class="tag">Ética e Cidadania</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Secretariado</h2>
+                    <p class="perfil-text">Organiza agendas, gerencia fluxos de documentos e redige textos oficiais para suporte à gestão de empresas e instituições.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Gestão de Agenda</span><span class="tag">Redação Oficial</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Finanças</h2>
+                    <p class="perfil-text">Opera sistemas de gestão financeira, analisa demonstrações contábeis e auxilia no controle de custos e fluxo de caixa.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Análise de Crédito</span><span class="tag">Mercado Financeiro</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Cooperativismo</h2>
+                    <p class="perfil-text">Atua na organização e gestão de sociedades cooperativas, promovendo a integração entre associados e o mercado.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Gestão de Grupos</span><span class="tag">Economia Solidária</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Logística</h2>
+                    <p class="perfil-text">Auxilia no fluxo logístico, recebimento, armazenagem e distribuição usando tecnologias de informação.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Almoxarife</span><span class="tag">Assistente de Transporte</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Marketing</h2>
+                    <p class="perfil-text">Projeta planos de marketing, análises de mercado e gerencia estratégias de comunicação digital.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Promotor de Vendas</span><span class="tag">Marketing Digital</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Recursos Humanos</h2>
+                    <p class="perfil-text">Organiza rotinas de recrutamento, seleção, folha de pagamento e treinamento de talentos.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Assistente de RH</span><span class="tag">Cálculos Trabalhistas</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Vendas</h2>
+                    <p class="perfil-text">Planeja e promove a venda de produtos, prospecta clientes e organiza o ambiente comercial.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Representante Comercial</span><span class="tag">Pós-venda</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="eixo-section">
+            <div class="eixo-title">Eixo: Informação e Comunicação</div>
+            <div class="grid-cursos">
+                
+                <div class="card-curso">
+                    <h2>Técnico em Informática para Internet</h2>
+                    <p class="perfil-text">Desenvolve aplicações Web e Mobile, estruturando bancos de dados e focando na experiência do usuário.</p>
+                    <span class="label">Habilidades:</span>
+                    <div class="tags"><span class="tag">Web Design</span><span class="tag">Desenvolvimento Mobile</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Manutenção e Suporte em Informática</h2>
+                    <p class="perfil-text">Realiza a montagem e manutenção de hardware, configura sistemas operacionais e infraestrutura de redes locais.</p>
+                    <span class="label">Habilidades:</span>
+                    <div class="tags"><span class="tag">Montagem de Micros</span><span class="tag">Suporte Técnico</span><span class="tag">Redes</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Computação Gráfica</h2>
+                    <p class="perfil-text">Elabora layouts para mídia impressa e digital, modelagem 3D, animação e tratamento de imagem e vídeo.</p>
+                    <span class="label">Habilidades:</span>
+                    <div class="tags"><span class="tag">Design Gráfico</span><span class="tag">Animação 2D/3D</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Programação de Jogos Digitais</h2>
+                    <p class="perfil-text">Planeja e programa jogos para multiplataformas, integrando elementos multimídia e multiplayer.</p>
+                    <span class="label">Habilidades:</span>
+                    <div class="tags"><span class="tag">Lógica de Jogos</span><span class="tag">Motores Gráficos</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Redes de Computadores</h2>
+                    <p class="perfil-text">Instala e configura sistemas de redes, monitora segurança de dados e atua com Internet das Coisas (IoT).</p>
+                    <span class="label">Habilidades:</span>
+                    <div class="tags"><span class="tag">Segurança de Redes</span><span class="tag">Servidores</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="eixo-section">
+            <div class="eixo-title">Eixo: Turismo, Hospitalidade e Lazer</div>
+            <div class="grid-cursos">
+                
+                <div class="card-curso">
+                    <h2>Técnico em Eventos</h2>
+                    <p class="perfil-text">Coordena a execução de eventos (montagem, cerimonial e logística) de acordo com o público-alvo.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Recepcionista</span><span class="tag">Cerimonialista</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Agenciamento de Viagem</h2>
+                    <p class="perfil-text">Intermedia a venda de pacotes turísticos, passagens e reservas, além de formatar roteiros de viagem personalizados.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Consultoria de Viagem</span><span class="tag">Roteiros Turísticos</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Lazer</h2>
+                    <p class="perfil-text">Planeja e executa atividades recreativas, culturais e esportivas para grupos em hotéis, colônias de férias e espaços de lazer.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Recreação Infantil</span><span class="tag">Animação Sociocultural</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Hospedagem</h2>
+                    <p class="perfil-text">Atua na recepção, governança e reserva em hotéis, resorts e outros meios de hospedagem.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Governança</span><span class="tag">Mordomia</span></div>
+                </div>
+
+                <div class="card-curso">
+                    <h2>Técnico em Guia de Turismo</h2>
+                    <p class="perfil-text">Planeja roteiros e conduz visitantes em passeios e viagens nacionais e internacionais.</p>
+                    <span class="label">Certificações:</span>
+                    <div class="tags"><span class="tag">Guia Regional</span><span class="tag">Guia Cultural</span></div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+<footer style="text-align: center; padding: 3rem; color: var(--text-muted); font-size: 0.8rem;">
+    <strong>Emprega+Tech 2026</strong> | Transformando Notas em Oportunidades.
+</footer>
+
+</body>
+</html>
